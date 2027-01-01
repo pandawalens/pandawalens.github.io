@@ -18,10 +18,15 @@
                     },
                     colors: {
                         dark: {
-                            950: '#09090b',
-                            900: '#121215',
-                            800: '#1c1c21',
-                            700: '#27272e',
+                            950: '#070b0a',
+                            900: '#0d1412',
+                            800: '#16211e',
+                            700: '#23332e',
+                        },
+                        brand: {
+                            400: '#6ee7b7',
+                            500: '#34d399',
+                            600: '#10b981',
                         }
                     }
                 }
@@ -30,8 +35,8 @@
     </script>
     <style>
         body {
-            background-color: #09090b;
-            color: #f4f4f5;
+            background-color: #070b0a;
+            color: #f0fdf4;
             overscroll-behavior: none;
             -webkit-tap-highlight-color: transparent;
         }
@@ -55,17 +60,17 @@
             height: 22px;
             width: 22px;
             border-radius: 50%;
-            background: #38bdf8;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+            background: #34d399;
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
             cursor: pointer;
             margin-top: -8px;
-            border: 2px solid #ffffff;
+            border: 2px solid #070b0a;
         }
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
             height: 6px;
             cursor: pointer;
-            background: #27272e;
+            background: #23332e;
             border-radius: 999px;
         }
 
@@ -85,19 +90,21 @@
 <body class="h-[100dvh] w-full flex flex-col overflow-hidden select-none font-sans">
 
     <!-- Header -->
-    <header class="flex items-center justify-between px-4 py-3 bg-dark-900/90 backdrop-blur-md border-b border-dark-700/60 shrink-0 z-20">
-        <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-sky-500/20">
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
+    <header class="relative flex items-center justify-center px-4 py-3 bg-dark-900/95 backdrop-blur-md border-b border-dark-700/70 shrink-0 z-20">
+        <div class="flex flex-col items-center text-center">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-300 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                    <svg class="w-3.5 h-3.5 text-dark-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" stroke-width="2"></circle>
+                        <circle cx="12" cy="12" r="3" stroke-width="2"></circle>
+                        <path stroke-linecap="round" stroke-width="1.8" d="M12 3v3m0 12v3M3 12h3m12 0h3"></path>
+                    </svg>
+                </div>
+                <h1 class="text-sm font-bold tracking-widest uppercase leading-none text-emerald-50">Pandawa <span class="text-emerald-300">Lens</span></h1>
             </div>
-            <div>
-                <h1 class="text-sm font-bold tracking-tight leading-none text-white">Pandawa <span class="text-sky-400">Lens</span></h1>
-                <p class="text-[10px] text-zinc-400 mt-0.5">Filter 100% Lokal di Browser</p>
-            </div>
+            <p class="text-[9px] text-emerald-200/60 mt-1 tracking-[0.2em] uppercase">Analog & Retro Color Lab</p>
         </div>
-        <div id="resolutionBadge" class="hidden text-[10px] font-medium px-2 py-1 rounded-full bg-dark-800 text-zinc-300 border border-dark-700">
+        <div id="resolutionBadge" class="hidden absolute right-4 text-[10px] font-medium px-2.5 py-1 rounded-full bg-dark-800 text-emerald-300 border border-dark-700 tabular-nums">
             0 × 0 px
         </div>
     </header>
@@ -106,21 +113,22 @@
     <main class="relative flex-1 bg-dark-950 flex items-center justify-center p-3 overflow-hidden" id="previewContainer">
         
         <!-- Tampilan Kosong -->
-        <div id="emptyState" class="flex flex-col items-center justify-center text-center p-6 rounded-2xl border border-dashed border-dark-700 bg-dark-900/50 max-w-xs w-full">
-            <div class="w-14 h-14 rounded-2xl bg-dark-800 flex items-center justify-center mb-3 text-sky-400">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4"></path>
+        <div id="emptyState" class="flex flex-col items-center justify-center text-center p-7 rounded-3xl border border-dashed border-dark-700 bg-dark-900/70 max-w-xs w-full shadow-2xl">
+            <div class="w-16 h-16 rounded-2xl bg-dark-800 border border-dark-700 flex items-center justify-center mb-4 text-emerald-300 shadow-inner">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
             </div>
-            <h2 class="text-base font-semibold text-white mb-1">Pilih Foto dari Galeri</h2>
-            <p class="text-xs text-zinc-400 leading-relaxed mb-4">Foto diproses langsung di HP kamu. Aman, cepat, dan tanpa batas.</p>
-            <button type="button" id="emptyUploadBtn" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 transition text-sm font-semibold text-dark-950 shadow-lg shadow-sky-500/20">
-                Buka Galeri HP
+            <h2 class="text-base font-bold text-emerald-50 mb-1.5">Muat Foto dari Galeri</h2>
+            <p class="text-xs text-emerald-100/60 leading-relaxed mb-5">Sentuhan warna retro & clean dalam sekali geser. Diproses 100% lokal di perangkatmu.</p>
+            <button type="button" id="emptyUploadBtn" class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-95 transition text-sm font-bold text-dark-950 shadow-lg shadow-emerald-500/20">
+                Pilih Foto Sekarang
             </button>
         </div>
 
         <!-- Stage Perbandingan Before/After -->
-        <div id="editorStage" class="hidden relative max-w-full max-h-full rounded-xl overflow-hidden shadow-2xl border border-dark-700/70 touch-none">
+        <div id="editorStage" class="hidden relative max-w-full max-h-full rounded-2xl overflow-hidden shadow-2xl border border-dark-700 touch-none">
             <!-- Canvas Sesudah (Layer Bawah) -->
             <canvas id="afterCanvas" class="block max-w-full max-h-[calc(100dvh-290px)] w-auto h-auto object-contain"></canvas>
             
@@ -130,12 +138,12 @@
             </div>
 
             <!-- Label -->
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-sm text-[10px] font-semibold tracking-wider uppercase text-white/90 pointer-events-none">Asli</span>
-            <span id="afterBadge" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-sky-500/80 backdrop-blur-sm text-[10px] font-semibold tracking-wider uppercase text-white pointer-events-none">Original</span>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-semibold tracking-widest uppercase text-emerald-50 pointer-events-none border border-white/10">Asli</span>
+            <span id="afterBadge" class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-emerald-400/90 backdrop-blur-md text-[10px] font-bold tracking-widest uppercase text-dark-950 pointer-events-none shadow">Original</span>
 
             <!-- Garis Geser -->
-            <div id="sliderLine" class="compare-handle absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.8)] cursor-ew-resize z-10" style="left: 50%;">
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-dark-950 shadow-xl flex items-center justify-center border-2 border-sky-400">
+            <div id="sliderLine" class="compare-handle absolute top-0 bottom-0 w-0.5 bg-emerald-300 shadow-[0_0_10px_rgba(0,0,0,0.9)] cursor-ew-resize z-10" style="left: 50%;">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-950 text-emerald-300 shadow-2xl flex items-center justify-center border-2 border-emerald-400">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l-3 3 3 3m8-6l3 3-3 3"></path>
                     </svg>
@@ -145,15 +153,15 @@
     </main>
 
     <!-- Panel Kontrol Bawah -->
-    <section class="bg-dark-900 border-t border-dark-700/80 px-4 pt-3 pb-5 shrink-0 z-20 rounded-t-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+    <section class="bg-dark-900 border-t border-dark-700/90 px-4 pt-3.5 pb-5 shrink-0 z-20 rounded-t-[28px] shadow-[0_-12px_36px_rgba(0,0,0,0.6)]">
         
         <!-- Slider Intensitas -->
-        <div class="mb-3.5">
+        <div class="mb-3.5 bg-dark-800/60 border border-dark-700/60 rounded-2xl px-3.5 py-2.5">
             <div class="flex items-center justify-between text-xs mb-2">
-                <span class="font-medium text-zinc-300">Intensitas Efek</span>
+                <span class="font-semibold text-emerald-50/90 tracking-wide">Intensitas Tone</span>
                 <div class="flex items-center gap-2">
-                    <span id="intensityValue" class="font-bold text-sky-400 tabular-nums">100%</span>
-                    <button type="button" id="resetIntensityBtn" class="text-[10px] px-2 py-0.5 rounded bg-dark-800 hover:bg-dark-700 text-zinc-400 transition">Reset</button>
+                    <span id="intensityValue" class="font-bold text-emerald-300 tabular-nums">100%</span>
+                    <button type="button" id="resetIntensityBtn" class="text-[10px] px-2 py-0.5 rounded-md bg-dark-700 hover:bg-dark-600 text-emerald-100/80 transition">Reset</button>
                 </div>
             </div>
             <input type="range" id="intensitySlider" min="0" max="100" value="100" class="w-full" disabled>
@@ -166,14 +174,14 @@
         <div class="grid grid-cols-2 gap-3">
             <input type="file" id="fileInput" accept="image/*" class="hidden">
             
-            <button type="button" id="uploadBtn" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-dark-800 hover:bg-dark-700 active:scale-[0.98] border border-dark-700 text-white font-semibold text-sm transition">
-                <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button type="button" id="uploadBtn" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-dark-800 hover:bg-dark-700 active:scale-[0.98] border border-dark-700 text-emerald-50 font-semibold text-sm transition">
+                <svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
                 </svg>
-                <span>Upload Foto</span>
+                <span>Ganti Foto</span>
             </button>
 
-            <button type="button" id="downloadBtn" disabled class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:bg-dark-800 disabled:text-zinc-500 disabled:border disabled:border-dark-700 active:scale-[0.98] text-dark-950 font-bold text-sm shadow-lg shadow-sky-500/20 disabled:shadow-none transition">
+            <button type="button" id="downloadBtn" disabled class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 disabled:bg-dark-800 disabled:text-emerald-100/30 disabled:border disabled:border-dark-700 active:scale-[0.98] text-dark-950 font-bold text-sm shadow-lg shadow-emerald-500/20 disabled:shadow-none transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                 </svg>
@@ -203,16 +211,16 @@
                 <img id="resultPreviewImg" src="" alt="Hasil Filter Pandawa Lens" class="allow-save-img max-w-full max-h-[50dvh] object-contain">
             </div>
 
-            <p class="text-[11px] text-center text-zinc-300 leading-relaxed mb-3">
+            <p class="text-[11px] text-center text-emerald-100/70 leading-relaxed mb-3">
                 Kalau tombol unduh diblokir oleh preview Gemini,<br>
-                <span class="text-sky-400 font-semibold">tekan & tahan gambar di atas</span> &rarr; pilih <span class="text-white font-semibold">Download gambar</span>.
+                <span class="text-emerald-300 font-semibold">tekan & tahan gambar di atas</span> &rarr; pilih <span class="text-white font-semibold">Download gambar</span>.
             </p>
 
             <div class="w-full flex flex-col gap-2">
-                <button type="button" id="shareBtn" class="hidden w-full py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 active:scale-[0.98] text-white font-semibold text-sm transition">
+                <button type="button" id="shareBtn" class="hidden w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-white active:scale-[0.98] text-dark-950 font-bold text-sm transition">
                     Bagikan / Simpan ke Galeri HP
                 </button>
-                <button type="button" id="directDownloadBtn" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-dark-950 font-bold text-sm transition">
+                <button type="button" id="directDownloadBtn" class="w-full py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-[0.98] text-dark-950 font-bold text-sm transition">
                     Unduh File (.JPG)
                 </button>
             </div>
@@ -295,16 +303,16 @@
                     const isActive = preset.id === currentPreset.id;
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = `flex flex-col items-center shrink-0 w-16 p-1.5 rounded-xl border transition-all active:scale-95 ${
+                    btn.className = `flex flex-col items-center shrink-0 w-16 p-1.5 rounded-2xl border transition-all active:scale-95 ${
                         isActive
-                            ? 'bg-dark-800 border-sky-400 shadow-lg shadow-sky-500/15'
+                            ? 'bg-dark-800 border-emerald-400 shadow-lg shadow-emerald-500/15'
                             : 'bg-dark-800/50 border-dark-700/70 hover:bg-dark-800'
                     }`;
                     btn.innerHTML = `
-                        <div class="w-11 h-11 rounded-lg bg-gradient-to-br ${preset.color} flex items-center justify-center mb-1.5 shadow-inner">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${preset.color} flex items-center justify-center mb-1.5 shadow-inner">
                             <span class="text-[10px] font-bold tracking-wider text-white drop-shadow">${preset.badge}</span>
                         </div>
-                        <span class="text-[10px] font-medium truncate w-full text-center ${isActive ? 'text-sky-400' : 'text-zinc-300'}">${preset.name.split(' ')[0]}</span>
+                        <span class="text-[10px] font-medium truncate w-full text-center ${isActive ? 'text-emerald-300' : 'text-emerald-50/70'}">${preset.name.split(' ')[0]}</span>
                     `;
                     btn.addEventListener('click', () => {
                         currentPreset = preset;
