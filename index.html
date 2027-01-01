@@ -136,9 +136,9 @@
         </div>
 
         <!-- Stage Perbandingan Before/After -->
-        <div id="editorStage" class="hidden relative inline-flex max-w-full max-h-full rounded-2xl overflow-hidden shadow-2xl border border-dark-700 touch-none">
+        <div id="editorStage" class="hidden relative max-w-full max-h-[calc(100dvh-340px)] rounded-2xl overflow-hidden shadow-2xl border border-dark-700 touch-none">
             <!-- Canvas Sesudah (Layer Bawah) -->
-            <canvas id="afterCanvas" class="block max-w-full max-h-[calc(100dvh-340px)] w-auto h-auto"></canvas>
+            <canvas id="afterCanvas" class="block w-full h-full"></canvas>
             
             <!-- Canvas Sebelum (Layer Atas Terpotong) -->
             <div id="beforeWrapper" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
@@ -381,6 +381,15 @@
                 beforeCanvas.height = h;
                 afterCanvas.width = w;
                 afterCanvas.height = h;
+
+                // Kunci rasio aspek & ukuran container agar beforeCanvas dan afterCanvas 100% sejajar pixel-per-pixel
+                editorStage.style.aspectRatio = `${w} / ${h}`;
+                const previewRect = document.getElementById('previewContainer').getBoundingClientRect();
+                const maxW = Math.max(100, previewRect.width - 24);
+                const maxH = Math.max(100, previewRect.height - 24);
+                const scale = Math.min(maxW / w, maxH / h);
+                editorStage.style.width = `${Math.round(w * scale)}px`;
+                editorStage.style.height = `${Math.round(h * scale)}px`;
 
                 const bCtx = beforeCanvas.getContext('2d');
                 bCtx.clearRect(0, 0, w, h);
