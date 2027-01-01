@@ -390,30 +390,14 @@
             function drawFiltered(ctx, img, w, h) {
                 ctx.clearRect(0, 0, w, h);
                 ctx.globalAlpha = 1;
-
-                // Deteksi apakah browser mendukung ctx.filter (banyak versi iOS/Safari tidak mendukung)
-                const supportsCanvasFilter = (typeof ctx.filter === 'string');
+                ctx.drawImage(img, 0, 0, w, h);
 
                 if (currentPreset.id === 'original' || currentIntensity <= 0) {
-                    if (supportsCanvasFilter) ctx.filter = 'none';
-                    ctx.drawImage(img, 0, 0, w, h);
                     return;
                 }
 
-                if (supportsCanvasFilter) {
-                    ctx.filter = 'none';
-                    ctx.drawImage(img, 0, 0, w, h);
-
-                    ctx.save();
-                    ctx.globalAlpha = currentIntensity / 100;
-                    ctx.filter = currentPreset.filter;
-                    ctx.drawImage(img, 0, 0, w, h);
-                    ctx.restore();
-                } else {
-                    // Fallback khusus iOS / Safari lama: olah pixel manual
-                    ctx.drawImage(img, 0, 0, w, h);
-                    applyManualFilter(ctx, w, h, currentPreset.filter, currentIntensity / 100);
-                }
+                // Gunakan olah pixel manual untuk semua browser (100% stabil di iPhone 11/iOS Safari & Android)
+                applyManualFilter(ctx, w, h, currentPreset.filter, currentIntensity / 100);
             }
 
             // Parser & pemroses filter pixel manual untuk iOS Safari
