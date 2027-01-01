@@ -1,8 +1,9 @@
-const CACHE_NAME = 'pandawa-lens-v1';
+const CACHE_NAME = 'pandawa-lens-v2';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon.svg'
 ];
 
 self.addEventListener('install', (event) => {
