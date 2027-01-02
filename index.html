@@ -1,54 +1,31 @@
+```html
 <!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pandawa Lens - Editor Filter Foto</title>
-    <!-- PWA Meta Tags -->
-    <link rel="manifest" href="manifest.json">
+    <title>Pandawa Lens — Analog & Retro Color Lab</title>
     <meta name="theme-color" content="#0d1412">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Pandawa Lens">
+    <meta name="description" content="Editor filter foto retro & film chroma tanpa limit, 100% lokal di perangkat.">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
     <link rel="apple-touch-icon" href="./icon-512.png">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        dark: {
-                            950: '#070b0a',
-                            900: '#0d1412',
-                            800: '#16211e',
-                            700: '#23332e',
-                        },
-                        brand: {
-                            400: '#6ee7b7',
-                            500: '#34d399',
-                            600: '#10b981',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            background-color: #070b0a;
-            color: #f0fdf4;
-            overscroll-behavior: none;
+        * {
             -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
         }
-
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #070b0a;
+            color: #e6f1ee;
+            overscroll-behavior: none;
+        }
+        /* Hide scrollbars on preset rows */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -56,597 +33,540 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-
-        input[type=range] {
+        /* Custom range slider styling */
+        input[type="range"].mint-slider {
             -webkit-appearance: none;
-            background: transparent;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 22px;
-            width: 22px;
-            border-radius: 50%;
-            background: #34d399;
-            box-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
-            cursor: pointer;
-            margin-top: -8px;
-            border: 2px solid #070b0a;
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
+            appearance: none;
             height: 6px;
+            border-radius: 9999px;
+            background: #1d2b27;
+            outline: none;
+        }
+        input[type="range"].mint-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #34d399;
+            border: 3px solid #070b0a;
+            box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35);
             cursor: pointer;
-            background: #23332e;
-            border-radius: 999px;
         }
-
-        .compare-handle {
-            touch-action: none;
-        }
-
-        .allow-save-img {
-            -webkit-touch-callout: default !important;
-            -webkit-user-select: auto !important;
-            user-select: auto !important;
-            pointer-events: auto !important;
+        input[type="range"].mint-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #34d399;
+            border: 3px solid #070b0a;
+            box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35);
+            cursor: pointer;
         }
     </style>
 </head>
-<body class="h-[100dvh] w-full flex flex-col overflow-hidden select-none font-sans">
+<body class="h-[100dvh] flex flex-col overflow-hidden select-none">
 
     <!-- Header -->
-    <header class="relative flex items-center justify-center px-4 py-2.5 bg-dark-900/95 backdrop-blur-md border-b border-dark-700/70 shrink-0 z-20">
-        <div class="flex flex-col items-center text-center">
-            <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-300 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                    <svg class="w-3.5 h-3.5 text-dark-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="9" stroke-width="2"></circle>
-                        <circle cx="12" cy="12" r="3" stroke-width="2"></circle>
-                        <path stroke-linecap="round" stroke-width="1.8" d="M12 3v3m0 12v3M3 12h3m12 0h3"></path>
-                    </svg>
-                </div>
-                <h1 class="text-sm font-bold tracking-widest uppercase leading-none text-emerald-50">Pandawa <span class="text-emerald-300">Lens</span></h1>
+    <header class="shrink-0 px-4 py-2.5 flex items-center justify-between border-b border-white/5 bg-[#0d1412]/90 backdrop-blur-md z-20">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center">
+                <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="7"/>
+                    <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+                    <path stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>
+                </svg>
             </div>
-            <p class="text-[9px] text-emerald-200/60 mt-1 tracking-[0.2em] uppercase">Analog & Retro Color Lab</p>
+            <div class="leading-tight">
+                <h1 class="text-sm font-extrabold tracking-wider uppercase text-white">
+                    Pandawa <span class="text-emerald-400">Lens</span>
+                </h1>
+                <p class="text-[9px] font-semibold tracking-[0.22em] text-zinc-400 uppercase">
+                    Analog & Retro Color Lab
+                </p>
+            </div>
         </div>
-        <div id="resolutionBadge" class="hidden absolute right-4 text-[10px] font-medium px-2.5 py-1 rounded-full bg-dark-800 text-emerald-300 border border-dark-700 tabular-nums">
+        <div id="resBadge" class="hidden px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-semibold text-emerald-300 tracking-wide">
             0 × 0 px
         </div>
     </header>
 
-    <!-- Area Pratinjau Foto & Before/After Slider -->
-    <main class="relative flex-1 bg-dark-950 flex items-center justify-center p-2.5 overflow-hidden" id="previewContainer">
+    <!-- Main Workspace -->
+    <main id="stageContainer" class="flex-1 min-h-0 relative flex items-center justify-center p-3 overflow-hidden bg-[#070b0a]">
         
-        <!-- Tampilan Kosong -->
-        <div id="emptyState" class="flex flex-col items-center justify-center text-center p-6 rounded-3xl border border-dashed border-dark-700 bg-dark-900/70 max-w-xs w-full shadow-2xl">
-            <div class="w-14 h-14 rounded-2xl bg-dark-800 border border-dark-700 flex items-center justify-center mb-3 text-emerald-300 shadow-inner">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        <!-- Empty State -->
+        <div id="emptyState" class="w-full max-w-xs rounded-3xl bg-[#101916] border border-white/10 p-6 text-center shadow-2xl">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
                 </svg>
             </div>
-            <h2 class="text-base font-bold text-emerald-50 mb-1">Muat Foto dari Galeri</h2>
-            <p class="text-xs text-emerald-100/60 leading-relaxed mb-4">Sentuhan warna retro, clean & film chroma dalam sekali geser. 100% lokal di perangkatmu.</p>
-            <button type="button" id="emptyUploadBtn" class="px-6 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-95 transition text-sm font-bold text-dark-950 shadow-lg shadow-emerald-500/20">
+            <h2 class="text-base font-bold text-white mb-1.5">Muat Foto dari Galeri</h2>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-5">
+                Sentuhan warna retro & film chroma dalam sekali geser. Diproses 100% lokal di perangkatmu.
+            </p>
+            <button id="emptyUploadBtn" class="w-full py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 active:scale-[0.98] text-[#05100c] font-bold text-sm transition cursor-pointer shadow-lg shadow-emerald-400/20">
                 Pilih Foto Sekarang
             </button>
         </div>
 
-        <!-- Stage Perbandingan Before/After -->
-        <div id="editorStage" class="hidden relative shrink-0 rounded-2xl overflow-hidden shadow-2xl border border-dark-700 touch-none">
+        <!-- Before / After Editor Stage (ukuran dikunci via JS agar portrait selalu sejajar) -->
+        <div id="editorStage" class="hidden relative shrink-0 rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black touch-none">
+            <!-- After (Filtered) Canvas -->
             <canvas id="afterCanvas" class="block w-full h-full"></canvas>
-            <div id="beforeWrapper" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+
+            <!-- Before (Original) Overlay Wrapper -->
+            <div id="beforeWrapper" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
                 <canvas id="beforeCanvas" class="block w-full h-full"></canvas>
             </div>
 
-            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-semibold tracking-widest uppercase text-emerald-50 pointer-events-none border border-white/10">Asli</span>
-            <span id="afterBadge" class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-emerald-400/90 backdrop-blur-md text-[10px] font-bold tracking-widest uppercase text-dark-950 pointer-events-none shadow">Original</span>
+            <!-- Badges -->
+            <div class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-bold tracking-wider text-white uppercase">
+                Asli
+            </div>
+            <div id="activeBadge" class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-full bg-emerald-400 text-[#05100c] text-[10px] font-extrabold tracking-wider uppercase shadow-md">
+                Original
+            </div>
 
-            <div id="sliderLine" class="compare-handle absolute top-0 bottom-0 w-0.5 bg-emerald-300 shadow-[0_0_10px_rgba(0,0,0,0.9)] cursor-ew-resize z-10" style="left: 50%;">
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-950 text-emerald-300 shadow-2xl flex items-center justify-center border-2 border-emerald-400">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l-3 3 3 3m8-6l3 3-3 3"></path>
+            <!-- Divider Line & Handle -->
+            <div id="splitLine" class="absolute top-0 bottom-0 w-0.5 bg-emerald-300 pointer-events-none z-10" style="left: 50%; transform: translateX(-50%);">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#070b0a]/90 border-2 border-emerald-300 shadow-lg flex items-center justify-center text-emerald-300">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>
                     </svg>
                 </div>
             </div>
         </div>
+
+        <!-- Hidden File Input -->
+        <input id="fileInput" type="file" accept="image/*" class="hidden">
     </main>
 
-    <!-- Panel Kontrol Bawah -->
-    <section class="bg-dark-900 border-t border-dark-700/90 px-4 pt-3 pb-4 shrink-0 z-20 rounded-t-[26px] shadow-[0_-12px_36px_rgba(0,0,0,0.6)]">
+    <!-- Bottom Controls Panel -->
+    <section class="shrink-0 bg-[#0d1412] border-t border-white/10 px-3 pt-2.5 pb-3 rounded-t-3xl shadow-2xl z-20 space-y-2.5">
         
-        <!-- Slider Intensitas -->
-        <div class="mb-2.5 bg-dark-800/60 border border-dark-700/60 rounded-2xl px-3.5 py-2">
-            <div class="flex items-center justify-between text-xs mb-1.5">
-                <span class="font-semibold text-emerald-50/90 tracking-wide">Intensitas Tone</span>
+        <!-- Intensity Slider -->
+        <div class="bg-[#131d1a] border border-white/5 rounded-2xl px-3.5 py-2.5">
+            <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold text-zinc-200">Intensitas Tone</span>
                 <div class="flex items-center gap-2">
-                    <span id="intensityValue" class="font-bold text-emerald-300 tabular-nums">100%</span>
-                    <button type="button" id="resetIntensityBtn" class="text-[10px] px-2 py-0.5 rounded-md bg-dark-700 hover:bg-dark-600 text-emerald-100/80 transition">Reset</button>
+                    <span id="intensityValue" class="text-[11px] font-bold text-emerald-400">100%</span>
+                    <button id="resetBtn" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/15 text-[10px] font-semibold text-zinc-200 transition cursor-pointer">
+                        Reset
+                    </button>
                 </div>
             </div>
-            <input type="range" id="intensitySlider" min="0" max="100" value="100" class="w-full" disabled>
+            <input id="intensitySlider" type="range" min="0" max="100" value="100" class="w-full mint-slider">
         </div>
 
-        <!-- Baris 1: Preset Clean & Retro -->
-        <div class="mb-2">
-            <div class="flex items-center justify-between px-0.5 mb-1">
-                <span class="text-[9px] font-bold uppercase tracking-[0.18em] text-emerald-200/50">Clean & Retro</span>
+        <!-- Preset Row 1: Clean & Retro -->
+        <div>
+            <div class="flex items-center justify-between px-1 mb-1">
+                <span class="text-[9px] font-bold uppercase tracking-[0.18em] text-emerald-400/90">Clean & Retro</span>
+                <span class="text-[9px] text-zinc-500">Geser samping →</span>
             </div>
-            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5" id="presetRowClean"></div>
+            <div id="presetRowClean" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
 
-        <!-- Baris 2: Preset Film Chroma (Grainy) -->
-        <div class="mb-2.5">
-            <div class="flex items-center justify-between px-0.5 mb-1">
-                <span class="text-[9px] font-bold uppercase tracking-[0.18em] text-amber-300/70">Film Chroma • Grain</span>
+        <!-- Preset Row 2: Film Chroma • Grain -->
+        <div>
+            <div class="flex items-center justify-between px-1 mb-1">
+                <span class="text-[9px] font-bold uppercase tracking-[0.18em] text-amber-400/90">Film Chroma • Grain</span>
+                <span class="text-[9px] text-zinc-500">Fuji • Kodak • Cinematic</span>
             </div>
-            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5" id="presetRowFilm"></div>
+            <div id="presetRowFilm" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
 
-        <!-- Tombol Aksi Utama -->
-        <div class="grid grid-cols-2 gap-3">
-            <input type="file" id="fileInput" accept="image/*" class="hidden">
-            
-            <button type="button" id="uploadBtn" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-dark-800 hover:bg-dark-700 active:scale-[0.98] border border-dark-700 text-emerald-50 font-semibold text-sm transition">
-                <svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+            <button id="changePhotoBtn" class="py-2.5 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4"/>
                 </svg>
-                <span>Ganti Foto</span>
+                Ganti Foto
             </button>
-
-            <button type="button" id="downloadBtn" disabled class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 disabled:bg-dark-800 disabled:text-emerald-100/30 disabled:border disabled:border-dark-700 active:scale-[0.98] text-dark-950 font-bold text-sm shadow-lg shadow-emerald-500/20 disabled:shadow-none transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            <button id="savePhotoBtn" disabled class="py-2.5 px-3 rounded-2xl bg-emerald-400 disabled:bg-white/10 disabled:text-zinc-500 hover:bg-emerald-300 text-[#05100c] text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer disabled:cursor-not-allowed">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/>
                 </svg>
-                <span>Simpan Hasil</span>
+                Simpan Hasil
             </button>
         </div>
     </section>
 
-    <!-- Notifikasi Toast -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-zinc-800/95 backdrop-blur-md border border-zinc-700 text-xs font-medium text-white shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 whitespace-nowrap">
-        Pesan
-    </div>
-
-    <!-- Modal Simpan Gambar -->
-    <div id="saveModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-dark-900 border border-dark-700 rounded-3xl max-w-sm w-full p-4 flex flex-col items-center shadow-2xl">
-            <div class="w-full flex items-center justify-between mb-3">
-                <div>
-                    <h3 class="text-sm font-bold text-white">Hasil Foto Siap</h3>
-                    <p id="exportInfo" class="text-[10px] text-zinc-400">Kualitas Tinggi (JPEG 92%)</p>
-                </div>
-                <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-full bg-dark-800 text-zinc-300 hover:text-white flex items-center justify-center text-lg">&times;</button>
-            </div>
-
-            <div class="w-full rounded-2xl overflow-hidden bg-dark-950 border border-dark-700 mb-3 flex items-center justify-center max-h-[50dvh]">
-                <img id="resultPreviewImg" src="" alt="Hasil Filter Pandawa Lens" class="allow-save-img max-w-full max-h-[50dvh] object-contain">
-            </div>
-
-            <p class="text-[11px] text-center text-emerald-100/70 leading-relaxed mb-3">
-                Kalau tombol unduh diblokir oleh preview,<br>
-                <span class="text-emerald-300 font-semibold">tekan & tahan gambar di atas</span> &rarr; pilih <span class="text-white font-semibold">Download gambar</span>.
-            </p>
-
-            <div class="w-full flex flex-col gap-2">
-                <button type="button" id="shareBtn" class="hidden w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-white active:scale-[0.98] text-dark-950 font-bold text-sm transition">
-                    Bagikan / Simpan ke Galeri HP
-                </button>
-                <button type="button" id="directDownloadBtn" class="w-full py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-[0.98] text-dark-950 font-bold text-sm transition">
-                    Unduh File (.JPG)
-                </button>
-            </div>
-        </div>
-    </div>
-
     <script>
-        (function() {
-            const CLEAN_PRESETS = [
-                { id: 'original', name: 'Original', label: 'Original', badge: 'ORI', filter: 'none', grain: 0, color: 'from-zinc-600 to-zinc-800' },
-                { id: 'brightpop', name: 'Bright Pop', label: 'Bright', badge: 'BRT', filter: 'brightness(1.18) contrast(1.10) saturate(1.15)', grain: 0, color: 'from-amber-200 to-yellow-500' },
-                { id: 'highlight', name: 'Soft Highlight', label: 'Soft', badge: 'HLT', filter: 'brightness(1.14) contrast(1.05) saturate(1.06)', grain: 0, color: 'from-white to-sky-300' },
-                { id: 'airyglow', name: 'Airy Glow', label: 'Airy', badge: 'AIR', filter: 'brightness(1.20) contrast(0.96) saturate(1.04) sepia(0.05)', grain: 0, color: 'from-sky-200 to-indigo-300' },
-                { id: 'richdrama', name: 'Rich Drama', label: 'Rich', badge: 'DRM', filter: 'contrast(1.28) brightness(0.92) saturate(1.12) sepia(0.08)', grain: 0, color: 'from-sky-600 to-slate-900' },
-                { id: 'cleanskin', name: 'Clean Skin', label: 'Clean', badge: 'SKN', filter: 'contrast(1.14) brightness(1.06) saturate(1.08) sepia(0.04)', grain: 0, color: 'from-rose-400 to-slate-600' },
-                { id: 'warm', name: 'Warm Glow', label: 'Warm', badge: 'WRM', filter: 'sepia(0.28) saturate(1.25) brightness(1.06) contrast(1.04)', grain: 0, color: 'from-amber-500 to-orange-700' },
-                { id: 'moody', name: 'Moody Film', label: 'Moody', badge: 'MDY', filter: 'contrast(1.22) brightness(0.88) saturate(0.75) sepia(0.15)', grain: 0, color: 'from-slate-600 to-zinc-900' },
-                { id: 'crisp', name: 'Crisp Product', label: 'Crisp', badge: 'PRD', filter: 'brightness(1.1) contrast(1.18) saturate(1.22)', grain: 0, color: 'from-sky-400 to-blue-600' },
-                { id: 'golden', name: 'Golden Hour', label: 'Golden', badge: 'GLD', filter: 'sepia(0.38) saturate(1.45) brightness(1.05) contrast(1.08) hue-rotate(-8deg)', grain: 0, color: 'from-yellow-400 to-amber-600' },
-                { id: 'cool', name: 'Cool Minimal', label: 'Cool', badge: 'COL', filter: 'saturate(0.85) brightness(1.05) contrast(1.08) hue-rotate(15deg)', grain: 0, color: 'from-cyan-500 to-slate-700' },
-                { id: 'vintage', name: 'Vintage Fade', label: 'Vintage', badge: 'VTG', filter: 'sepia(0.35) contrast(0.92) brightness(1.08) saturate(0.8)', grain: 0, color: 'from-stone-500 to-amber-800' },
-                { id: 'bw', name: 'B&W Contrast', label: 'B&W', badge: 'B&W', filter: 'grayscale(1) contrast(1.35) brightness(1.02)', grain: 0, color: 'from-zinc-300 to-zinc-950' },
-                { id: 'emerald', name: 'Emerald Nature', label: 'Emerald', badge: 'EMR', filter: 'saturate(1.3) contrast(1.12) brightness(0.98) hue-rotate(20deg)', grain: 0, color: 'from-emerald-400 to-teal-800' },
-                { id: 'teal', name: 'Cinema Teal', label: 'Cinema', badge: 'CIN', filter: 'contrast(1.25) saturate(1.15) brightness(0.95) sepia(0.18) hue-rotate(-15deg)', grain: 0, color: 'from-teal-500 to-cyan-900' }
-            ];
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
 
-            const FILM_PRESETS = [
-                { id: 'classic_chrome', name: 'Classic Chrome', label: 'Chrome', badge: 'CCH', filter: 'contrast(1.14) saturate(0.76) brightness(0.98) sepia(0.14) hue-rotate(6deg)', grain: 14, color: 'from-teal-700 to-stone-800' },
-                { id: 'fuji_pro', name: 'Fuji Pro 400H', label: 'Fuji 400', badge: '400H', filter: 'brightness(1.09) contrast(0.95) saturate(0.94) sepia(0.08) hue-rotate(12deg)', grain: 12, color: 'from-emerald-300 to-cyan-700' },
-                { id: 'fuji_velvia', name: 'Fuji Velvia 50', label: 'Velvia', badge: 'VLV', filter: 'contrast(1.24) saturate(1.38) brightness(0.96) hue-rotate(-4deg)', grain: 10, color: 'from-emerald-500 to-rose-700' },
-                { id: 'kodak_portra', name: 'Kodak Portra 400', label: 'Portra', badge: 'PRT', filter: 'brightness(1.08) contrast(0.97) saturate(1.08) sepia(0.18) hue-rotate(-6deg)', grain: 13, color: 'from-amber-200 to-orange-400' },
-                { id: 'kodak_gold', name: 'Kodak Gold 200', label: 'Gold 200', badge: 'G200', filter: 'brightness(1.05) contrast(1.08) saturate(1.28) sepia(0.28) hue-rotate(-10deg)', grain: 16, color: 'from-yellow-400 to-amber-700' },
-                { id: 'kodak_ultramax', name: 'Kodak UltraMax', label: 'UltraMax', badge: 'UMX', filter: 'contrast(1.16) saturate(1.32) brightness(1.02) sepia(0.12) hue-rotate(-4deg)', grain: 18, color: 'from-orange-500 to-red-700' },
-                { id: 'cinestill_800t', name: 'CineStill 800T', label: '800T', badge: '800T', filter: 'contrast(1.18) brightness(0.96) saturate(1.12) sepia(0.1) hue-rotate(18deg)', grain: 20, color: 'from-cyan-600 to-slate-900' },
-                { id: 'ilford_hp5', name: 'Ilford HP5 400', label: 'HP5', badge: 'HP5', filter: 'grayscale(1) contrast(1.22) brightness(1.04)', grain: 24, color: 'from-neutral-400 to-neutral-900' }
-            ];
+        // Row 1: Clean & Retro Presets (15 preset awal)
+        const CLEAN_PRESETS = [
+            { id: 'original', name: 'Original', label: 'Original', badge: 'ORI', filter: 'none', grain: 0, color: 'from-zinc-600 to-zinc-800' },
+            { id: 'bright_pop', name: 'Bright Pop', label: 'Bright', badge: 'BRT', filter: 'brightness(1.12) contrast(1.08) saturate(1.18)', grain: 0, color: 'from-amber-300 to-yellow-600' },
+            { id: 'soft_highlight', name: 'Soft Highlight', label: 'Soft', badge: 'HLT', filter: 'brightness(1.08) contrast(0.92) saturate(0.95)', grain: 0, color: 'from-sky-200 to-blue-400' },
+            { id: 'airy_glow', name: 'Airy Glow', label: 'Airy', badge: 'AIR', filter: 'brightness(1.14) contrast(0.94) saturate(0.88) sepia(0.06)', grain: 0, color: 'from-indigo-200 to-slate-400' },
+            { id: 'rich_drama', name: 'Rich Drama', label: 'Rich', badge: 'DRM', filter: 'contrast(1.22) brightness(0.94) saturate(1.16)', grain: 0, color: 'from-sky-600 to-slate-900' },
+            { id: 'clean_skin', name: 'Clean Skin', label: 'Clean', badge: 'SKN', filter: 'brightness(1.07) contrast(1.02) saturate(0.96) sepia(0.08)', grain: 0, color: 'from-rose-200 to-amber-300' },
+            { id: 'vintage_fade', name: 'Vintage Fade', label: 'Vintage', badge: 'VTG', filter: 'contrast(0.9) brightness(1.06) saturate(0.75) sepia(0.24)', grain: 0, color: 'from-amber-600 to-stone-800' },
+            { id: 'moody_film', name: 'Moody Film', label: 'Moody', badge: 'MDY', filter: 'contrast(1.18) brightness(0.88) saturate(0.72) sepia(0.16)', grain: 0, color: 'from-emerald-800 to-zinc-900' },
+            { id: 'golden_hour', name: 'Golden Hour', label: 'Golden', badge: 'GLD', filter: 'brightness(1.06) contrast(1.05) saturate(1.22) sepia(0.28) hue-rotate(-8deg)', grain: 0, color: 'from-orange-400 to-amber-800' },
+            { id: 'teal_orange', name: 'Teal & Orange', label: 'T&O', badge: 'T&O', filter: 'contrast(1.15) saturate(1.2) hue-rotate(8deg) sepia(0.14)', grain: 0, color: 'from-teal-500 to-orange-600' },
+            { id: 'warm_cafe', name: 'Warm Cafe', label: 'Cafe', badge: 'CFE', filter: 'brightness(0.98) contrast(1.08) saturate(0.92) sepia(0.32)', grain: 0, color: 'from-amber-700 to-stone-900' },
+            { id: 'cool_breeze', name: 'Cool Breeze', label: 'Cool', badge: 'CLB', filter: 'brightness(1.04) contrast(1.06) saturate(0.9) hue-rotate(14deg)', grain: 0, color: 'from-cyan-300 to-blue-700' },
+            { id: 'pastel_matte', name: 'Pastel Matte', label: 'Pastel', badge: 'PST', filter: 'brightness(1.1) contrast(0.86) saturate(0.86) sepia(0.08)', grain: 0, color: 'from-pink-200 to-purple-400' },
+            { id: 'noir_bw', name: 'Noir B&W', label: 'Noir', badge: 'NRB', filter: 'grayscale(1) contrast(1.32) brightness(0.96)', grain: 0, color: 'from-neutral-500 to-black' },
+            { id: 'classic_bw', name: 'Classic B&W', label: 'B&W', badge: 'B&W', filter: 'grayscale(1) contrast(1.08) brightness(1.04)', grain: 0, color: 'from-neutral-300 to-neutral-700' }
+        ];
 
-            const fileInput = document.getElementById('fileInput');
-            const emptyUploadBtn = document.getElementById('emptyUploadBtn');
-            const uploadBtn = document.getElementById('uploadBtn');
-            const emptyState = document.getElementById('emptyState');
-            const editorStage = document.getElementById('editorStage');
-            const beforeCanvas = document.getElementById('beforeCanvas');
-            const afterCanvas = document.getElementById('afterCanvas');
-            const beforeWrapper = document.getElementById('beforeWrapper');
-            const sliderLine = document.getElementById('sliderLine');
-            const presetRowClean = document.getElementById('presetRowClean');
-            const presetRowFilm = document.getElementById('presetRowFilm');
-            const intensitySlider = document.getElementById('intensitySlider');
-            const intensityValue = document.getElementById('intensityValue');
-            const resetIntensityBtn = document.getElementById('resetIntensityBtn');
-            const downloadBtn = document.getElementById('downloadBtn');
-            const afterBadge = document.getElementById('afterBadge');
-            const resolutionBadge = document.getElementById('resolutionBadge');
-            const toast = document.getElementById('toast');
+        // Row 2: Film Chroma • Grain Presets (Fuji, Kodak, Cinematic Blue, CineStill, Ilford)
+        const FILM_PRESETS = [
+            { id: 'classic_chrome', name: 'Classic Chrome', label: 'Chrome', badge: 'CCH', filter: 'contrast(1.14) saturate(0.76) brightness(0.98) sepia(0.14) hue-rotate(6deg)', grain: 14, color: 'from-teal-700 to-stone-800' },
+            { id: 'cinematic_blue', name: 'Cinematic Blue', label: 'CinBlue', badge: 'CBL', filter: 'contrast(1.20) brightness(0.90) saturate(0.84) sepia(0.14) hue-rotate(-4deg)', grain: 10, color: 'from-slate-600 to-cyan-950' },
+            { id: 'fuji_pro', name: 'Fuji Pro 400H', label: 'Fuji 400', badge: '400H', filter: 'brightness(1.09) contrast(0.95) saturate(0.94) sepia(0.08) hue-rotate(12deg)', grain: 12, color: 'from-emerald-300 to-cyan-700' },
+            { id: 'fuji_velvia', name: 'Fuji Velvia 50', label: 'Velvia', badge: 'VLV', filter: 'contrast(1.24) saturate(1.38) brightness(0.96) hue-rotate(-4deg)', grain: 10, color: 'from-emerald-500 to-rose-700' },
+            { id: 'kodak_portra', name: 'Kodak Portra 400', label: 'Portra', badge: 'PRT', filter: 'brightness(1.08) contrast(0.97) saturate(1.08) sepia(0.18) hue-rotate(-6deg)', grain: 13, color: 'from-amber-200 to-orange-400' },
+            { id: 'kodak_gold', name: 'Kodak Gold 200', label: 'Gold 200', badge: 'G200', filter: 'brightness(1.05) contrast(1.08) saturate(1.28) sepia(0.28) hue-rotate(-10deg)', grain: 16, color: 'from-yellow-400 to-amber-700' },
+            { id: 'kodak_ultramax', name: 'Kodak UltraMax', label: 'UltraMax', badge: 'UMX', filter: 'contrast(1.16) saturate(1.32) brightness(1.02) sepia(0.12) hue-rotate(-4deg)', grain: 18, color: 'from-orange-500 to-red-700' },
+            { id: 'cinestill_800t', name: 'CineStill 800T', label: '800T', badge: '800T', filter: 'contrast(1.18) brightness(0.96) saturate(1.12) sepia(0.1) hue-rotate(18deg)', grain: 20, color: 'from-cyan-600 to-slate-900' },
+            { id: 'ilford_hp5', name: 'Ilford HP5 400', label: 'HP5', badge: 'HP5', filter: 'grayscale(1) contrast(1.22) brightness(1.04)', grain: 24, color: 'from-neutral-400 to-neutral-900' }
+        ];
 
-            const saveModal = document.getElementById('saveModal');
-            const closeModalBtn = document.getElementById('closeModalBtn');
-            const resultPreviewImg = document.getElementById('resultPreviewImg');
-            const exportInfo = document.getElementById('exportInfo');
-            const directDownloadBtn = document.getElementById('directDownloadBtn');
-            const shareBtn = document.getElementById('shareBtn');
+        const ALL_PRESETS = [...CLEAN_PRESETS, ...FILM_PRESETS];
 
-            let originalImage = null;
-            let currentPreset = CLEAN_PRESETS[0];
-            let currentIntensity = 100;
-            let isDraggingSlider = false;
-            let currentDataUrl = '';
-            let currentBlob = null;
-            let currentFilename = '';
-            let toastTimer = null;
+        // DOM Elements
+        const fileInput = document.getElementById('fileInput');
+        const emptyUploadBtn = document.getElementById('emptyUploadBtn');
+        const changePhotoBtn = document.getElementById('changePhotoBtn');
+        const savePhotoBtn = document.getElementById('savePhotoBtn');
+        const emptyState = document.getElementById('emptyState');
+        const stageContainer = document.getElementById('stageContainer');
+        const editorStage = document.getElementById('editorStage');
+        const beforeCanvas = document.getElementById('beforeCanvas');
+        const afterCanvas = document.getElementById('afterCanvas');
+        const beforeWrapper = document.getElementById('beforeWrapper');
+        const splitLine = document.getElementById('splitLine');
+        const activeBadge = document.getElementById('activeBadge');
+        const resBadge = document.getElementById('resBadge');
+        const intensitySlider = document.getElementById('intensitySlider');
+        const intensityValue = document.getElementById('intensityValue');
+        const resetBtn = document.getElementById('resetBtn');
+        const presetRowClean = document.getElementById('presetRowClean');
+        const presetRowFilm = document.getElementById('presetRowFilm');
 
-            function showToast(message) {
-                toast.textContent = message;
-                toast.classList.remove('opacity-0', 'pointer-events-none');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.add('opacity-0', 'pointer-events-none');
-                }, 2600);
+        // App State
+        let originalImage = null;
+        let activePreset = ALL_PRESETS[0];
+        let intensity = 100;
+        let splitPercent = 50;
+        let isDragging = false;
+        let originalFileName = 'pandawa-lens';
+
+        // Parse filter string into numeric params
+        function parseFilterString(filterStr) {
+            const params = { brightness: 1, contrast: 1, saturate: 1, sepia: 0, grayscale: 0, hueRotate: 0 };
+            if (!filterStr || filterStr === 'none') return params;
+
+            const regex = /([a-z-]+)\(([^)]+)\)/g;
+            let match;
+            while ((match = regex.exec(filterStr)) !== null) {
+                const fn = match[1];
+                const rawVal = parseFloat(match[2]);
+                if (Number.isNaN(rawVal)) continue;
+                if (fn === 'brightness') params.brightness = rawVal;
+                else if (fn === 'contrast') params.contrast = rawVal;
+                else if (fn === 'saturate') params.saturate = rawVal;
+                else if (fn === 'sepia') params.sepia = rawVal;
+                else if (fn === 'grayscale') params.grayscale = rawVal;
+                else if (fn === 'hue-rotate') params.hueRotate = rawVal;
+            }
+            return params;
+        }
+
+        // Manual pixel-by-pixel filter + subtle film grain
+        function applyManualFilter(ctx, width, height, filterStr, grainAmount, amount) {
+            if (amount <= 0) return;
+            const p = parseFilterString(filterStr);
+            const hasColorChange = filterStr && filterStr !== 'none';
+            const grainStrength = (grainAmount || 0) * amount;
+            if (!hasColorChange && grainStrength <= 0.1) return;
+
+            const imageData = ctx.getImageData(0, 0, width, height);
+            const data = imageData.data;
+
+            const b = 1 + (p.brightness - 1) * amount;
+            const c = 1 + (p.contrast - 1) * amount;
+            const s = 1 + (p.saturate - 1) * amount;
+            const sep = p.sepia * amount;
+            const gray = p.grayscale * amount;
+            const rad = (p.hueRotate * amount * Math.PI) / 180;
+            const cosH = Math.cos(rad);
+            const sinH = Math.sin(rad);
+
+            for (let i = 0; i < data.length; i += 4) {
+                let r = data[i];
+                let g = data[i + 1];
+                let bl = data[i + 2];
+
+                if (hasColorChange) {
+                    // Brightness
+                    r *= b; g *= b; bl *= b;
+
+                    // Contrast
+                    r = (r - 128) * c + 128;
+                    g = (g - 128) * c + 128;
+                    bl = (bl - 128) * c + 128;
+
+                    // Saturation
+                    if (s !== 1) {
+                        const luma = 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+                        r = luma + (r - luma) * s;
+                        g = luma + (g - luma) * s;
+                        bl = luma + (bl - luma) * s;
+                    }
+
+                    // Hue rotate
+                    if (rad !== 0) {
+                        const r2 = r * (0.213 + cosH * 0.787 - sinH * 0.213) + g * (0.715 - cosH * 0.715 - sinH * 0.715) + bl * (0.072 - cosH * 0.072 + sinH * 0.928);
+                        const g2 = r * (0.213 - cosH * 0.213 + sinH * 0.143) + g * (0.715 + cosH * 0.285 + sinH * 0.140) + bl * (0.072 - cosH * 0.072 - sinH * 0.283);
+                        const b2 = r * (0.213 - cosH * 0.213 - sinH * 0.787) + g * (0.715 - cosH * 0.715 + sinH * 0.715) + bl * (0.072 + cosH * 0.928 + sinH * 0.072);
+                        r = r2; g = g2; bl = b2;
+                    }
+
+                    // Sepia
+                    if (sep > 0) {
+                        const sr = r * 0.393 + g * 0.769 + bl * 0.189;
+                        const sg = r * 0.349 + g * 0.686 + bl * 0.168;
+                        const sb = r * 0.272 + g * 0.534 + bl * 0.131;
+                        r = r * (1 - sep) + sr * sep;
+                        g = g * (1 - sep) + sg * sep;
+                        bl = bl * (1 - sep) + sb * sep;
+                    }
+
+                    // Grayscale
+                    if (gray > 0) {
+                        const luma = 0.299 * r + 0.587 * g + 0.114 * bl;
+                        r = r * (1 - gray) + luma * gray;
+                        g = g * (1 - gray) + luma * gray;
+                        bl = bl * (1 - gray) + luma * gray;
+                    }
+                }
+
+                // Subtle Film Grain
+                if (grainStrength > 0.1) {
+                    const noise = (Math.random() - 0.5) * grainStrength * 2.1;
+                    r += noise;
+                    g += noise;
+                    bl += noise;
+                }
+
+                data[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+                data[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+                data[i + 2] = bl < 0 ? 0 : bl > 255 ? 255 : bl;
             }
 
-            emptyUploadBtn.addEventListener('click', () => fileInput.click());
-            uploadBtn.addEventListener('click', () => fileInput.click());
+            ctx.putImageData(imageData, 0, 0);
+        }
 
-            function createPresetButton(preset, isFilm) {
-                const isActive = preset.id === currentPreset.id;
-                const activeBorder = isFilm
-                    ? 'bg-dark-800 border-amber-400 shadow-lg shadow-amber-500/15'
-                    : 'bg-dark-800 border-emerald-400 shadow-lg shadow-emerald-500/15';
-                const activeText = isFilm ? 'text-amber-300' : 'text-emerald-300';
-
+        // Render preset button rows
+        function renderPresetRow(container, list, isFilm) {
+            container.innerHTML = '';
+            list.forEach((preset) => {
+                const isActive = activePreset.id === preset.id;
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `flex flex-col items-center shrink-0 w-14 p-1 rounded-xl border transition-all active:scale-95 ${
-                    isActive ? activeBorder : 'bg-dark-800/50 border-dark-700/70 hover:bg-dark-800'
+                const activeBorder = isFilm
+                    ? 'border-amber-400 bg-amber-400/10'
+                    : 'border-emerald-400 bg-emerald-400/10';
+                const activeText = isFilm ? 'text-amber-300' : 'text-emerald-300';
+
+                btn.className = `shrink-0 w-[62px] p-1.5 rounded-2xl border transition cursor-pointer flex flex-col items-center gap-1 ${
+                    isActive ? activeBorder : 'border-white/10 bg-[#131d1a] hover:bg-white/5'
                 }`;
                 btn.innerHTML = `
-                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br ${preset.color} flex items-center justify-center mb-1 shadow-inner">
-                        <span class="text-[9px] font-bold tracking-wider text-white drop-shadow">${preset.badge}</span>
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${preset.color} flex items-center justify-center shadow-inner border border-white/15">
+                        <span class="text-[10px] font-extrabold text-white tracking-wider drop-shadow">${preset.badge}</span>
                     </div>
-                    <span class="text-[9px] font-medium truncate w-full text-center ${isActive ? activeText : 'text-emerald-50/70'}">${preset.label}</span>
+                    <span class="text-[9px] font-semibold truncate w-full text-center ${isActive ? activeText : 'text-zinc-300'}">${preset.label}</span>
                 `;
                 btn.addEventListener('click', () => {
-                    currentPreset = preset;
-                    afterBadge.textContent = preset.name;
-                    if (isFilm) {
-                        afterBadge.className = 'absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-amber-300/95 backdrop-blur-md text-[10px] font-bold tracking-widest uppercase text-dark-950 pointer-events-none shadow';
-                    } else {
-                        afterBadge.className = 'absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-emerald-400/90 backdrop-blur-md text-[10px] font-bold tracking-widest uppercase text-dark-950 pointer-events-none shadow';
-                    }
-                    renderPresets();
-                    applyFilterToCanvas();
-                    if (!originalImage) showToast('Upload foto dulu untuk melihat efek.');
+                    activePreset = preset;
+                    renderAllPresets();
+                    updateActiveBadge();
+                    drawFilteredPreview();
                 });
-                return btn;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderAllPresets() {
+            renderPresetRow(presetRowClean, CLEAN_PRESETS, false);
+            renderPresetRow(presetRowFilm, FILM_PRESETS, true);
+        }
+
+        function updateActiveBadge() {
+            const isFilm = FILM_PRESETS.some((p) => p.id === activePreset.id);
+            activeBadge.textContent = activePreset.name;
+            activeBadge.className = `pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase shadow-md ${
+                isFilm ? 'bg-amber-400 text-[#120d05]' : 'bg-emerald-400 text-[#05100c]'
+            }`;
+        }
+
+        // Exact pixel sizing for editorStage so portrait & landscape NEVER misalign
+        function fitStageToContainer() {
+            if (!originalImage) return;
+            const rect = stageContainer.getBoundingClientRect();
+            const availW = Math.max(120, rect.width - 24);
+            const availH = Math.max(120, rect.height - 24);
+            const imgRatio = originalImage.naturalWidth / originalImage.naturalHeight;
+
+            let stageW = availW;
+            let stageH = Math.round(stageW / imgRatio);
+            if (stageH > availH) {
+                stageH = availH;
+                stageW = Math.round(stageH * imgRatio);
             }
 
-            function renderPresets() {
-                presetRowClean.innerHTML = '';
-                CLEAN_PRESETS.forEach((preset) => presetRowClean.appendChild(createPresetButton(preset, false)));
+            editorStage.style.width = `${Math.round(stageW)}px`;
+            editorStage.style.height = `${Math.round(stageH)}px`;
+        }
 
-                presetRowFilm.innerHTML = '';
-                FILM_PRESETS.forEach((preset) => presetRowFilm.appendChild(createPresetButton(preset, true)));
+        // Setup preview canvases
+        function setupPreviewCanvas() {
+            if (!originalImage) return;
+            const maxDim = 1080;
+            let w = originalImage.naturalWidth;
+            let h = originalImage.naturalHeight;
+            if (Math.max(w, h) > maxDim) {
+                const scale = maxDim / Math.max(w, h);
+                w = Math.round(w * scale);
+                h = Math.round(h * scale);
             }
 
-            fileInput.addEventListener('change', (e) => {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                if (!file.type.startsWith('image/')) {
-                    showToast('Pilih file gambar yang valid (JPG/PNG/WebP).');
-                    return;
-                }
+            beforeCanvas.width = w;
+            beforeCanvas.height = h;
+            afterCanvas.width = w;
+            afterCanvas.height = h;
 
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        originalImage = img;
-                        emptyState.classList.add('hidden');
-                        editorStage.classList.remove('hidden');
-                        resolutionBadge.classList.remove('hidden');
-                        resolutionBadge.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
-                        intensitySlider.disabled = false;
-                        downloadBtn.disabled = false;
+            const bCtx = beforeCanvas.getContext('2d');
+            bCtx.clearRect(0, 0, w, h);
+            bCtx.drawImage(originalImage, 0, 0, w, h);
 
-                        setupPreviewCanvas(img);
-                        applyFilterToCanvas();
-                        updateSliderPosition(50);
-                        showToast('Foto berhasil dimuat!');
-                    };
-                    img.onerror = () => showToast('Gagal membaca file gambar.');
-                    img.src = event.target.result;
+            fitStageToContainer();
+            drawFilteredPreview();
+        }
+
+        // Draw filtered preview canvas
+        function drawFilteredPreview() {
+            if (!originalImage) return;
+            const w = afterCanvas.width;
+            const h = afterCanvas.height;
+            const ctx = afterCanvas.getContext('2d', { willReadFrequently: true });
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(originalImage, 0, 0, w, h);
+            applyManualFilter(ctx, w, h, activePreset.filter, activePreset.grain, intensity / 100);
+        }
+
+        // Split slider interaction
+        function setSplit(percent) {
+            splitPercent = Math.max(0, Math.min(100, percent));
+            beforeWrapper.style.clipPath = `inset(0 ${100 - splitPercent}% 0 0)`;
+            splitLine.style.left = `${splitPercent}%`;
+        }
+
+        function handlePointerMove(clientX) {
+            if (!isDragging) return;
+            const rect = editorStage.getBoundingClientRect();
+            const pct = ((clientX - rect.left) / rect.width) * 100;
+            setSplit(pct);
+        }
+
+        editorStage.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            editorStage.setPointerCapture(e.pointerId);
+            handlePointerMove(e.clientX);
+        });
+        editorStage.addEventListener('pointermove', (e) => handlePointerMove(e.clientX));
+        editorStage.addEventListener('pointerup', () => { isDragging = false; });
+        editorStage.addEventListener('pointercancel', () => { isDragging = false; });
+
+        // Handle image upload
+        function loadImageFile(file) {
+            if (!file) return;
+            originalFileName = file.name.replace(/\.[^/.]+$/, '') || 'pandawa-lens';
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    originalImage = img;
+                    emptyState.classList.add('hidden');
+                    editorStage.classList.remove('hidden');
+                    resBadge.classList.remove('hidden');
+                    resBadge.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+                    savePhotoBtn.disabled = false;
+                    setSplit(50);
+                    setupPreviewCanvas();
                 };
-                reader.onerror = () => showToast('Gagal membuka foto dari galeri.');
-                reader.readAsDataURL(file);
-            });
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
 
-            function setupPreviewCanvas(img) {
-                const maxDim = 1400;
-                let w = img.naturalWidth;
-                let h = img.naturalHeight;
-                if (w > maxDim || h > maxDim) {
-                    const ratio = Math.min(maxDim / w, maxDim / h);
-                    w = Math.round(w * ratio);
-                    h = Math.round(h * ratio);
-                }
-                beforeCanvas.width = w;
-                beforeCanvas.height = h;
-                afterCanvas.width = w;
-                afterCanvas.height = h;
+        // Export full resolution image
+        function saveFilteredImage() {
+            if (!originalImage) return;
+            const exportCanvas = document.createElement('canvas');
+            const w = originalImage.naturalWidth;
+            const h = originalImage.naturalHeight;
+            exportCanvas.width = w;
+            exportCanvas.height = h;
+            const ctx = exportCanvas.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(originalImage, 0, 0, w, h);
+            applyManualFilter(ctx, w, h, activePreset.filter, activePreset.grain, intensity / 100);
 
-                editorStage.style.aspectRatio = `${w} / ${h}`;
-                const previewRect = document.getElementById('previewContainer').getBoundingClientRect();
-                const maxW = Math.max(100, previewRect.width - 20);
-                const maxH = Math.max(100, previewRect.height - 20);
-                const scale = Math.min(maxW / w, maxH / h);
-                editorStage.style.width = `${Math.round(w * scale)}px`;
-                editorStage.style.height = `${Math.round(h * scale)}px`;
+            const link = document.createElement('a');
+            link.download = `${originalFileName}-${activePreset.id}.jpg`;
+            link.href = exportCanvas.toDataURL('image/jpeg', 0.94);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
 
-                const bCtx = beforeCanvas.getContext('2d');
-                bCtx.clearRect(0, 0, w, h);
-                bCtx.drawImage(img, 0, 0, w, h);
-            }
+        // Wire events
+        emptyUploadBtn.addEventListener('click', () => fileInput.click());
+        changePhotoBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+        });
+        savePhotoBtn.addEventListener('click', saveFilteredImage);
 
-            function drawFiltered(ctx, img, w, h) {
-                ctx.clearRect(0, 0, w, h);
-                ctx.globalAlpha = 1;
-                ctx.drawImage(img, 0, 0, w, h);
-                if (currentPreset.id === 'original' || currentIntensity <= 0) return;
-                applyManualFilter(ctx, w, h, currentPreset.filter, currentIntensity / 100, currentPreset.grain || 0);
-            }
+        intensitySlider.addEventListener('input', (e) => {
+            intensity = Number(e.target.value);
+            intensityValue.textContent = `${intensity}%`;
+            drawFilteredPreview();
+        });
 
-            function applyManualFilter(ctx, w, h, filterStr, intensity, grainAmount) {
-                const imgData = ctx.getImageData(0, 0, w, h);
-                const d = imgData.data;
+        resetBtn.addEventListener('click', () => {
+            activePreset = ALL_PRESETS[0];
+            intensity = 100;
+            intensitySlider.value = 100;
+            intensityValue.textContent = '100%';
+            renderAllPresets();
+            updateActiveBadge();
+            drawFilteredPreview();
+            setSplit(50);
+        });
 
-                const getVal = (name, def) => {
-                    const match = filterStr.match(new RegExp(name + '\\(([^)]+)\\)'));
-                    return match ? parseFloat(match[1]) : def;
-                };
+        window.addEventListener('resize', () => {
+            if (originalImage) fitStageToContainer();
+        });
 
-                const brightness = getVal('brightness', 1);
-                const contrast = getVal('contrast', 1);
-                const saturate = getVal('saturate', 1);
-                const sepia = getVal('sepia', 0);
-                const grayscale = getVal('grayscale', 0);
-                const hueDeg = getVal('hue-rotate', 0);
-
-                const rad = (hueDeg * Math.PI) / 180;
-                const cosA = Math.cos(rad);
-                const sinA = Math.sin(rad);
-                const m00 = 0.213 + cosA * 0.787 - sinA * 0.213;
-                const m01 = 0.715 - cosA * 0.715 - sinA * 0.715;
-                const m02 = 0.072 - cosA * 0.072 + sinA * 0.928;
-                const m10 = 0.213 - cosA * 0.213 + sinA * 0.143;
-                const m11 = 0.715 + cosA * 0.285 + sinA * 0.140;
-                const m12 = 0.072 - cosA * 0.072 - sinA * 0.283;
-                const m20 = 0.213 - cosA * 0.213 - sinA * 0.787;
-                const m21 = 0.715 - cosA * 0.715 + sinA * 0.715;
-                const m22 = 0.072 + cosA * 0.928 + sinA * 0.072;
-
-                const effectiveGrain = grainAmount * intensity;
-
-                for (let i = 0; i < d.length; i += 4) {
-                    const origR = d[i];
-                    const origG = d[i + 1];
-                    const origB = d[i + 2];
-
-                    let r = origR * brightness;
-                    let g = origG * brightness;
-                    let b = origB * brightness;
-
-                    r = (r - 128) * contrast + 128;
-                    g = (g - 128) * contrast + 128;
-                    b = (b - 128) * contrast + 128;
-
-                    if (grayscale > 0) {
-                        const l = 0.299 * r + 0.587 * g + 0.114 * b;
-                        r = r * (1 - grayscale) + l * grayscale;
-                        g = g * (1 - grayscale) + l * grayscale;
-                        b = b * (1 - grayscale) + l * grayscale;
-                    }
-
-                    if (sepia > 0) {
-                        const sr = 0.393 * r + 0.769 * g + 0.189 * b;
-                        const sg = 0.349 * r + 0.686 * g + 0.168 * b;
-                        const sb = 0.272 * r + 0.534 * g + 0.131 * b;
-                        r = r * (1 - sepia) + sr * sepia;
-                        g = g * (1 - sepia) + sg * sepia;
-                        b = b * (1 - sepia) + sb * sepia;
-                    }
-
-                    if (saturate !== 1) {
-                        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-                        r = lum + (r - lum) * saturate;
-                        g = lum + (g - lum) * saturate;
-                        b = lum + (b - lum) * saturate;
-                    }
-
-                    if (hueDeg !== 0) {
-                        const hr = r * m00 + g * m01 + b * m02;
-                        const hg = r * m10 + g * m11 + b * m12;
-                        const hb = r * m20 + g * m21 + b * m22;
-                        r = hr; g = hg; b = hb;
-                    }
-
-                    r = origR + (r - origR) * intensity;
-                    g = origG + (g - origG) * intensity;
-                    b = origB + (b - origB) * intensity;
-
-                    if (effectiveGrain > 0) {
-                        const noise = (Math.random() - 0.5) * effectiveGrain * 1.4;
-                        r += noise;
-                        g += noise;
-                        b += noise;
-                    }
-
-                    d[i] = Math.max(0, Math.min(255, r));
-                    d[i + 1] = Math.max(0, Math.min(255, g));
-                    d[i + 2] = Math.max(0, Math.min(255, b));
-                }
-
-                ctx.putImageData(imgData, 0, 0);
-            }
-
-            function applyFilterToCanvas() {
-                if (!originalImage) return;
-                drawFiltered(afterCanvas.getContext('2d'), originalImage, afterCanvas.width, afterCanvas.height);
-            }
-
-            intensitySlider.addEventListener('input', (e) => {
-                currentIntensity = parseInt(e.target.value, 10);
-                intensityValue.textContent = `${currentIntensity}%`;
-                applyFilterToCanvas();
-            });
-
-            resetIntensityBtn.addEventListener('click', () => {
-                currentIntensity = 100;
-                intensitySlider.value = 100;
-                intensityValue.textContent = '100%';
-                applyFilterToCanvas();
-            });
-
-            function updateSliderPosition(pct) {
-                const clamped = Math.max(0, Math.min(100, pct));
-                sliderLine.style.left = `${clamped}%`;
-                beforeWrapper.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
-            }
-
-            function handleSliderMove(clientX) {
-                const rect = editorStage.getBoundingClientRect();
-                if (rect.width === 0) return;
-                updateSliderPosition(((clientX - rect.left) / rect.width) * 100);
-            }
-
-            editorStage.addEventListener('touchstart', (e) => {
-                isDraggingSlider = true;
-                handleSliderMove(e.touches[0].clientX);
-            }, { passive: true });
-            window.addEventListener('touchmove', (e) => {
-                if (!isDraggingSlider) return;
-                handleSliderMove(e.touches[0].clientX);
-            }, { passive: true });
-            window.addEventListener('touchend', () => { isDraggingSlider = false; });
-
-            editorStage.addEventListener('mousedown', (e) => {
-                isDraggingSlider = true;
-                handleSliderMove(e.clientX);
-            });
-            window.addEventListener('mousemove', (e) => {
-                if (!isDraggingSlider) return;
-                handleSliderMove(e.clientX);
-            });
-            window.addEventListener('mouseup', () => { isDraggingSlider = false; });
-
-            downloadBtn.addEventListener('click', () => {
-                if (!originalImage) return;
-                const originalHtml = downloadBtn.innerHTML;
-                downloadBtn.disabled = true;
-                downloadBtn.innerHTML = '<span>Memproses...</span>';
-
-                setTimeout(() => {
-                    try {
-                        const exportCanvas = document.createElement('canvas');
-                        exportCanvas.width = originalImage.naturalWidth;
-                        exportCanvas.height = originalImage.naturalHeight;
-                        drawFiltered(exportCanvas.getContext('2d'), originalImage, exportCanvas.width, exportCanvas.height);
-
-                        currentFilename = `PandawaLens_${currentPreset.id}_${Date.now()}.jpg`;
-                        currentDataUrl = exportCanvas.toDataURL('image/jpeg', 0.92);
-                        resultPreviewImg.src = currentDataUrl;
-                        exportInfo.textContent = `${exportCanvas.width} × ${exportCanvas.height} px • JPEG 92%`;
-
-                        exportCanvas.toBlob((blob) => {
-                            currentBlob = blob;
-                            if (blob && navigator.canShare) {
-                                const file = new File([blob], currentFilename, { type: 'image/jpeg' });
-                                if (navigator.canShare({ files: [file] })) {
-                                    shareBtn.classList.remove('hidden');
-                                } else {
-                                    shareBtn.classList.add('hidden');
-                                }
-                            } else {
-                                shareBtn.classList.add('hidden');
-                            }
-                        }, 'image/jpeg', 0.92);
-
-                        saveModal.classList.remove('hidden');
-                        downloadBtn.disabled = false;
-                        downloadBtn.innerHTML = originalHtml;
-                    } catch (err) {
-                        console.error(err);
-                        downloadBtn.disabled = false;
-                        downloadBtn.innerHTML = originalHtml;
-                        showToast('Gagal memproses gambar. Coba foto ukuran lebih kecil.');
-                    }
-                }, 40);
-            });
-
-            closeModalBtn.addEventListener('click', () => saveModal.classList.add('hidden'));
-
-            directDownloadBtn.addEventListener('click', () => {
-                if (!currentDataUrl) return;
-                const link = document.createElement('a');
-                link.download = currentFilename;
-                link.href = currentDataUrl;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showToast('Perintah unduh dikirim ke browser.');
-            });
-
-            shareBtn.addEventListener('click', async () => {
-                if (!currentBlob) return;
-                try {
-                    const file = new File([currentBlob], currentFilename, { type: 'image/jpeg' });
-                    await navigator.share({
-                        title: 'Pandawa Lens',
-                        text: 'Hasil edit dari Pandawa Lens',
-                        files: [file]
-                    });
-                } catch (err) {
-                    if (err && err.name !== 'AbortError') showToast('Share tidak didukung di preview ini.');
-                }
-            });
-
-            renderPresets();
-
-            if ('serviceWorker' in navigator) {
-                window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('./sw.js').catch(() => {});
-                });
-            }
-        })();
+        // Initial render
+        renderAllPresets();
+        updateActiveBadge();
     </script>
 </body>
 </html>
+```
