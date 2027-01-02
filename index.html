@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Pandawa Lens">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%230d1412'/><circle cx='96' cy='96' r='54' fill='none' stroke='%2334d399' stroke-width='12'/><circle cx='96' cy='96' r='18' fill='%2334d399'/></svg>">
+    <link rel="apple-touch-icon" href="./icon-512.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts Inter -->
@@ -49,7 +49,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Sembunyikan scrollbar horizontal pada daftar preset */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -58,7 +57,6 @@
             scrollbar-width: none;
         }
 
-        /* Styling custom untuk slider intensitas */
         input[type=range] {
             -webkit-appearance: none;
             background: transparent;
@@ -86,7 +84,6 @@
             touch-action: none;
         }
 
-        /* Pastikan gambar di modal bisa ditekan & ditahan (override select-none di body) */
         .allow-save-img {
             -webkit-touch-callout: default !important;
             -webkit-user-select: auto !important;
@@ -137,19 +134,14 @@
 
         <!-- Stage Perbandingan Before/After -->
         <div id="editorStage" class="hidden relative shrink-0 rounded-2xl overflow-hidden shadow-2xl border border-dark-700 touch-none">
-            <!-- Canvas Sesudah (Layer Bawah) -->
             <canvas id="afterCanvas" class="block w-full h-full"></canvas>
-            
-            <!-- Canvas Sebelum (Layer Atas Terpotong) -->
             <div id="beforeWrapper" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
                 <canvas id="beforeCanvas" class="block w-full h-full"></canvas>
             </div>
 
-            <!-- Label -->
             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-semibold tracking-widest uppercase text-emerald-50 pointer-events-none border border-white/10">Asli</span>
             <span id="afterBadge" class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-emerald-400/90 backdrop-blur-md text-[10px] font-bold tracking-widest uppercase text-dark-950 pointer-events-none shadow">Original</span>
 
-            <!-- Garis Geser -->
             <div id="sliderLine" class="compare-handle absolute top-0 bottom-0 w-0.5 bg-emerald-300 shadow-[0_0_10px_rgba(0,0,0,0.9)] cursor-ew-resize z-10" style="left: 50%;">
                 <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-950 text-emerald-300 shadow-2xl flex items-center justify-center border-2 border-emerald-400">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -216,7 +208,7 @@
         Pesan
     </div>
 
-    <!-- Modal Simpan Gambar (Mendukung Download Langsung, Web Share HP, dan Tekan & Tahan) -->
+    <!-- Modal Simpan Gambar -->
     <div id="saveModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-dark-900 border border-dark-700 rounded-3xl max-w-sm w-full p-4 flex flex-col items-center shadow-2xl">
             <div class="w-full flex items-center justify-between mb-3">
@@ -227,7 +219,6 @@
                 <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-full bg-dark-800 text-zinc-300 hover:text-white flex items-center justify-center text-lg">&times;</button>
             </div>
 
-            <!-- Gambar menggunakan Data URL agar menu "Tekan & Tahan" bekerja di WebView/Chrome -->
             <div class="w-full rounded-2xl overflow-hidden bg-dark-950 border border-dark-700 mb-3 flex items-center justify-center max-h-[50dvh]">
                 <img id="resultPreviewImg" src="" alt="Hasil Filter Pandawa Lens" class="allow-save-img max-w-full max-h-[50dvh] object-contain">
             </div>
@@ -250,7 +241,6 @@
 
     <script>
         (function() {
-            // Baris 1: Clean & Retro (Original set)
             const CLEAN_PRESETS = [
                 { id: 'original', name: 'Original', label: 'Original', badge: 'ORI', filter: 'none', grain: 0, color: 'from-zinc-600 to-zinc-800' },
                 { id: 'brightpop', name: 'Bright Pop', label: 'Bright', badge: 'BRT', filter: 'brightness(1.18) contrast(1.10) saturate(1.15)', grain: 0, color: 'from-amber-200 to-yellow-500' },
@@ -269,7 +259,6 @@
                 { id: 'teal', name: 'Cinema Teal', label: 'Cinema', badge: 'CIN', filter: 'contrast(1.25) saturate(1.15) brightness(0.95) sepia(0.18) hue-rotate(-15deg)', grain: 0, color: 'from-teal-500 to-cyan-900' }
             ];
 
-            // Baris 2: Film Chroma (Ala Fuji, Kodak, Cinestill, Ilford) + Grainy
             const FILM_PRESETS = [
                 { id: 'classic_chrome', name: 'Classic Chrome', label: 'Chrome', badge: 'CCH', filter: 'contrast(1.14) saturate(0.76) brightness(0.98) sepia(0.14) hue-rotate(6deg)', grain: 14, color: 'from-teal-700 to-stone-800' },
                 { id: 'fuji_pro', name: 'Fuji Pro 400H', label: 'Fuji 400', badge: '400H', filter: 'brightness(1.09) contrast(0.95) saturate(0.94) sepia(0.08) hue-rotate(12deg)', grain: 12, color: 'from-emerald-300 to-cyan-700' },
@@ -281,7 +270,6 @@
                 { id: 'ilford_hp5', name: 'Ilford HP5 400', label: 'HP5', badge: 'HP5', filter: 'grayscale(1) contrast(1.22) brightness(1.04)', grain: 24, color: 'from-neutral-400 to-neutral-900' }
             ];
 
-            // Referensi Elemen DOM
             const fileInput = document.getElementById('fileInput');
             const emptyUploadBtn = document.getElementById('emptyUploadBtn');
             const uploadBtn = document.getElementById('uploadBtn');
@@ -308,7 +296,6 @@
             const directDownloadBtn = document.getElementById('directDownloadBtn');
             const shareBtn = document.getElementById('shareBtn');
 
-            // State
             let originalImage = null;
             let currentPreset = CLEAN_PRESETS[0];
             let currentIntensity = 100;
@@ -327,7 +314,6 @@
                 }, 2600);
             }
 
-            // Buka file picker
             emptyUploadBtn.addEventListener('click', () => fileInput.click());
             uploadBtn.addEventListener('click', () => fileInput.click());
 
@@ -341,9 +327,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `flex flex-col items-center shrink-0 w-14 p-1 rounded-xl border transition-all active:scale-95 ${
-                    isActive
-                        ? activeBorder
-                        : 'bg-dark-800/50 border-dark-700/70 hover:bg-dark-800'
+                    isActive ? activeBorder : 'bg-dark-800/50 border-dark-700/70 hover:bg-dark-800'
                 }`;
                 btn.innerHTML = `
                     <div class="w-10 h-10 rounded-lg bg-gradient-to-br ${preset.color} flex items-center justify-center mb-1 shadow-inner">
@@ -366,24 +350,17 @@
                 return btn;
             }
 
-            // Render Preset 2 Baris
             function renderPresets() {
                 presetRowClean.innerHTML = '';
-                CLEAN_PRESETS.forEach((preset) => {
-                    presetRowClean.appendChild(createPresetButton(preset, false));
-                });
+                CLEAN_PRESETS.forEach((preset) => presetRowClean.appendChild(createPresetButton(preset, false)));
 
                 presetRowFilm.innerHTML = '';
-                FILM_PRESETS.forEach((preset) => {
-                    presetRowFilm.appendChild(createPresetButton(preset, true));
-                });
+                FILM_PRESETS.forEach((preset) => presetRowFilm.appendChild(createPresetButton(preset, true)));
             }
 
-            // Handle Upload Foto
             fileInput.addEventListener('change', (e) => {
                 const file = e.target.files && e.target.files[0];
                 if (!file) return;
-
                 if (!file.type.startsWith('image/')) {
                     showToast('Pilih file gambar yang valid (JPG/PNG/WebP).');
                     return;
@@ -398,7 +375,6 @@
                         editorStage.classList.remove('hidden');
                         resolutionBadge.classList.remove('hidden');
                         resolutionBadge.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
-
                         intensitySlider.disabled = false;
                         downloadBtn.disabled = false;
 
@@ -445,15 +421,10 @@
                 ctx.clearRect(0, 0, w, h);
                 ctx.globalAlpha = 1;
                 ctx.drawImage(img, 0, 0, w, h);
-
-                if (currentPreset.id === 'original' || currentIntensity <= 0) {
-                    return;
-                }
-
+                if (currentPreset.id === 'original' || currentIntensity <= 0) return;
                 applyManualFilter(ctx, w, h, currentPreset.filter, currentIntensity / 100, currentPreset.grain || 0);
             }
 
-            // Parser & pemroses filter pixel manual + analog film grain
             function applyManualFilter(ctx, w, h, filterStr, intensity, grainAmount) {
                 const imgData = ctx.getImageData(0, 0, w, h);
                 const d = imgData.data;
@@ -494,12 +465,10 @@
                     let g = origG * brightness;
                     let b = origB * brightness;
 
-                    // Contrast
                     r = (r - 128) * contrast + 128;
                     g = (g - 128) * contrast + 128;
                     b = (b - 128) * contrast + 128;
 
-                    // Grayscale
                     if (grayscale > 0) {
                         const l = 0.299 * r + 0.587 * g + 0.114 * b;
                         r = r * (1 - grayscale) + l * grayscale;
@@ -507,7 +476,6 @@
                         b = b * (1 - grayscale) + l * grayscale;
                     }
 
-                    // Sepia
                     if (sepia > 0) {
                         const sr = 0.393 * r + 0.769 * g + 0.189 * b;
                         const sg = 0.349 * r + 0.686 * g + 0.168 * b;
@@ -517,7 +485,6 @@
                         b = b * (1 - sepia) + sb * sepia;
                     }
 
-                    // Saturate
                     if (saturate !== 1) {
                         const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
                         r = lum + (r - lum) * saturate;
@@ -525,7 +492,6 @@
                         b = lum + (b - lum) * saturate;
                     }
 
-                    // Hue Rotate
                     if (hueDeg !== 0) {
                         const hr = r * m00 + g * m01 + b * m02;
                         const hg = r * m10 + g * m11 + b * m12;
@@ -533,12 +499,10 @@
                         r = hr; g = hg; b = hb;
                     }
 
-                    // Campurkan sesuai slider intensitas (0–100%)
                     r = origR + (r - origR) * intensity;
                     g = origG + (g - origG) * intensity;
                     b = origB + (b - origB) * intensity;
 
-                    // Efek Analog Film Grain (monochrome subtle noise)
                     if (effectiveGrain > 0) {
                         const noise = (Math.random() - 0.5) * effectiveGrain * 1.4;
                         r += noise;
@@ -559,7 +523,6 @@
                 drawFiltered(afterCanvas.getContext('2d'), originalImage, afterCanvas.width, afterCanvas.height);
             }
 
-            // Kontrol Slider Intensitas
             intensitySlider.addEventListener('input', (e) => {
                 currentIntensity = parseInt(e.target.value, 10);
                 intensityValue.textContent = `${currentIntensity}%`;
@@ -573,7 +536,6 @@
                 applyFilterToCanvas();
             });
 
-            // Before/After Slider
             function updateSliderPosition(pct) {
                 const clamped = Math.max(0, Math.min(100, pct));
                 sliderLine.style.left = `${clamped}%`;
@@ -590,30 +552,24 @@
                 isDraggingSlider = true;
                 handleSliderMove(e.touches[0].clientX);
             }, { passive: true });
-
             window.addEventListener('touchmove', (e) => {
                 if (!isDraggingSlider) return;
                 handleSliderMove(e.touches[0].clientX);
             }, { passive: true });
-
             window.addEventListener('touchend', () => { isDraggingSlider = false; });
 
             editorStage.addEventListener('mousedown', (e) => {
                 isDraggingSlider = true;
                 handleSliderMove(e.clientX);
             });
-
             window.addEventListener('mousemove', (e) => {
                 if (!isDraggingSlider) return;
                 handleSliderMove(e.clientX);
             });
-
             window.addEventListener('mouseup', () => { isDraggingSlider = false; });
 
-            // Tombol Simpan Hasil
             downloadBtn.addEventListener('click', () => {
                 if (!originalImage) return;
-
                 const originalHtml = downloadBtn.innerHTML;
                 downloadBtn.disabled = true;
                 downloadBtn.innerHTML = '<span>Memproses...</span>';
@@ -656,9 +612,7 @@
                 }, 40);
             });
 
-            closeModalBtn.addEventListener('click', () => {
-                saveModal.classList.add('hidden');
-            });
+            closeModalBtn.addEventListener('click', () => saveModal.classList.add('hidden'));
 
             directDownloadBtn.addEventListener('click', () => {
                 if (!currentDataUrl) return;
@@ -681,15 +635,12 @@
                         files: [file]
                     });
                 } catch (err) {
-                    if (err && err.name !== 'AbortError') {
-                        showToast('Share tidak didukung di preview ini.');
-                    }
+                    if (err && err.name !== 'AbortError') showToast('Share tidak didukung di preview ini.');
                 }
             });
 
             renderPresets();
 
-            // Registrasi Service Worker untuk PWA
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
                     navigator.serviceWorker.register('./sw.js').catch(() => {});
